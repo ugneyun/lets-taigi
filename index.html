@@ -662,8 +662,10 @@ function go(screen, key) {
   render(state);
 }
 function home() {
+  /* Audit fix B1: replace the current history step instead of adding one,
+     so the browser back button can never bring an ended call back. */
   const state = { screen: "start" };
-  try { history.pushState(state, ""); } catch (e) {}
+  try { history.replaceState(state, ""); } catch (e) {}
   render(state);
 }
 window.addEventListener("popstate", e => render(e.state));
